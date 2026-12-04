@@ -3,7 +3,7 @@
 Interactive HTML deck for a 5-minute pitch. **All the slide content is in `slides.md.js`.** It's plain markdown wrapped in one line of JS so the deck works by double-clicking. Rules: no backticks inside it, and write component fences as `~~~` instead of three backticks. The code is in `js/` and the styling in `css/deck.css`.
 
 ## Run
-Double-click `index.html`. You don't need a server. Fonts and the live demo still need internet; without it the deck falls back to system fonts, and the demo can switch to screenshots.
+Double-click `index.html` in the repo root. You don't need a server. Fonts and the live demo still need internet; without it the deck falls back to system fonts, and the demo can switch to screenshots.
 
 ## Presenting
 | Key | Action |

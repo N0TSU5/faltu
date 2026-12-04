@@ -8,7 +8,7 @@
 
   /* ---------- Load ---------- */
   if (window.SLIDES_MD) build(window.SLIDES_MD);
-  else deck.innerHTML = '<p class="loading">Couldn\'t find slides.md.js. It should sit next to index.html.</p>';
+  else deck.innerHTML = '<p class="loading">Couldn\'t find slides.md.js. It should be at deck/slides.md.js.</p>';
 
   function build(src) {
     meta = Markdown.parseDeck(src);
