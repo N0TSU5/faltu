@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Faltu AI: Keep the AI that works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/deck.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <main id="deck" class="deck" aria-live="polite">
+    <p class="loading">Loading slides…</p>
+  </main>
+
+  <nav class="controls" aria-label="Slide controls">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <span id="counter">1 / 1</span>
+    <button id="next" aria-label="Next slide">›</button>
+    <button id="timer" class="timer" title="Start or pause the 5-minute timer (T)">5:00</button>
+    <button id="help-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+  </nav>
+
+  <aside id="notes" class="notes" hidden>
+    <div class="notes-head"><strong>Speaker notes</strong> <span id="notes-time"></span></div>
+    <div id="notes-body"></div>
+  </aside>
+
+  <div id="help" class="help" hidden>
+    <div class="help-card">
+      <h3>Keyboard shortcuts</h3>
+      <dl>
+        <dt>→ / Space / PgDn</dt><dd>Next slide</dd>
+        <dt>← / PgUp</dt><dd>Previous slide</dd>
+        <dt>Home / End</dt><dd>First / last slide</dd>
+        <dt>N</dt><dd>Show or hide speaker notes</dd>
+        <dt>T</dt><dd>Start or pause the 5:00 timer · Shift+T resets it</dd>
+        <dt>O</dt><dd>Overview grid of all slides</dd>
+        <dt>F</dt><dd>Fullscreen</dd>
+        <dt>?</dt><dd>This help</dd>
+      </dl>
+      <p>Interactive slides: click the pillars, tabs and toggles. On the demo slide, use the tab buttons above the app.</p>
+    </div>
+  </div>
+
+  <script src="slides.md.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
