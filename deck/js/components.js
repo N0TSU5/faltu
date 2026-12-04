@@ -273,12 +273,24 @@
         }
       };
       iframe.addEventListener("load", () => { if (iframe.src) loading.hidden = true; });
+      const tabs = [...d.querySelectorAll(".demo-tabs button")];
+      const select = (b) => { tabs.forEach((x) => x.setAttribute("aria-selected", String(x === b))); render(); };
       d.querySelector(".demo-tabs").addEventListener("click", (e) => {
         const b = e.target.closest("button");
-        if (!b) return;
-        d.querySelectorAll(".demo-tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-        render();
+        if (b) select(b);
       });
+      // Arrow keys walk the tabs; returns false at either end so the deck changes slide
+      d.step = (dir) => {
+        const i = tabs.indexOf(current()) + dir;
+        if (i < 0 || i >= tabs.length) return false;
+        select(tabs[i]);
+        return true;
+      };
+      // Arriving forwards starts on the first tab, backwards on the last
+      d.enter = (dir) => { const b = dir < 0 ? tabs[tabs.length - 1] : tabs[0]; if (b !== current()) select(b); };
+      // Keep keyboard focus on the deck even if the embedded app grabs it
+      iframe.tabIndex = -1;
+      iframe.addEventListener("load", () => { if (document.activeElement === iframe) iframe.blur(); window.focus(); });
       mode.addEventListener("click", () => { live = !live; if (live && !iframe.src) iframe.src = iframe.dataset.src; render(); });
       window.addEventListener("offline", () => { live = false; render(); });
       d.loadLive = () => { if (live && !iframe.src) { iframe.src = iframe.dataset.src; } };

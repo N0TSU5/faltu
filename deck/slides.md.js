@@ -54,30 +54,6 @@ NatWest's own research says only 6% of UK firms using AI see real transformation
 
 ---
 
-<!-- time: 0:30 -->
-
-# What we heard
-
-We spoke with AI consultants and with companies rolling out AI tools.
-
-~~~quotes
-[[QUOTE 1: paste quote from an AI consultant]] | [[Name]], [[Role]], [[Firm]] | assets/quote-1.png
-[[QUOTE 2: paste quote from a company]] | [[Name]], [[Role]], [[Company]] | assets/quote-2.png
-[[QUOTE 3: paste quote on hidden costs or quality]] | [[Name]], [[Role]], [[Company]] | assets/quote-3.png
-~~~
-
-~~~chips
-They count logins, not outcomes
-No baseline from before AI
-Rework and governance go uncounted
-Pilot data ≠ production data
-~~~
-
-Note:
-We didn't want to guess, so we spoke to [N] consultants and companies. Three themes came up again and again: nobody records a baseline from before AI, so they can't show the improvement; the real cost includes rework and oversight; and quality drops once the data gets messy.
-
----
-
 <!-- time: 0:45 -->
 
 # Our solution: three pillars

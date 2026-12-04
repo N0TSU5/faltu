@@ -64,10 +64,13 @@
     Components.animate(slides[n]);
     // Start loading the live demo one slide early so it's ready on arrival
     [n, n + 1].forEach((k) => slides[k]?.querySelectorAll(".demo").forEach((d) => d.loadLive?.()));
+    if (!instant) slides[n].querySelectorAll(".demo").forEach((d) => d.enter?.(dir));
     document.body.classList.toggle("on-demo", slides[n].classList.contains("layout-demo"));
     renderNotes();
   }
-  const next = () => go(idx + 1), prev = () => go(idx - 1);
+  // On the demo slide, arrows step through the demo's tabs before leaving the slide
+  const demoStep = (dir) => !document.body.classList.contains("overview") && [...(slides[idx]?.querySelectorAll(".demo") || [])].some((d) => d.step?.(dir));
+  const next = () => demoStep(1) || go(idx + 1), prev = () => demoStep(-1) || go(idx - 1);
   $("next").onclick = next;
   $("prev").onclick = prev;
   addEventListener("hashchange", () => go(parseInt(location.hash.slice(1), 10) - 1 || 0, true));
